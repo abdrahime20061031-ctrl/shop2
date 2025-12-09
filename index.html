@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>shope</title>
+</head>
+<body>
+    <div id="one">
+        <h1>shop</h1>
+    </div>
+    <div id="tow">
+        <img src="1742670807808.jpg"/>
+    </div>
+    <div id="three">
+        <h2><span style="color: rgb(255, 60, 0);">PRIX</span> : 4000 <span style="color: aqua;">DA</span></h2>
+        <h3></h3>
+    </div>
+    <div id="five">
+        <p>المعلومات الشخصية</p>
+    </div>
+    
+
+    <input type="text" id="firstName" placeholder="الاسم"><br><br>
+    <input type="text" id="lastName" placeholder="اللقب"><br><br>
+    <input type="number" id="phone" placeholder="رقم الهاتف"><br><br>
+    <input type="text" id="wilaya" placeholder="ولاية"><br><br>
+    <input type="text" id="baladiya" placeholder="بلدية"><br><br>
+    <input type="text" id="place" placeholder="مكان التوصيل"><br><br>
+
+
+    <button onclick="send()">إرسال</button>
+    <div id="six">
+        <p></p>
+    </div>
+    <div id="for">
+        <a href="index1.html">كل المنتجات</a>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzp46WurK6vvYLajNxh_MDYf877S8kVihh3iA1ov4rqdmGGYvv_ueeis2V3OZNB5LH3g/exec"; // ضع هنا رابط السكربت /exec
+        
+        function send() {
+            const data = {
+                firstName: document.getElementById("firstName").value,
+                lastName: document.getElementById("lastName").value,
+                phone: document.getElementById("phone").value,
+                wilaya: document.getElementById("wilaya").value,
+                baladiya: document.getElementById("baladiya").value,
+                place: document.getElementById("place").value,
+            };
+
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify(data)
+            })
+            .then(res => res.text())
+            .then(msg => alert("تم الإرسال بنجاح"))
+            .catch(err => alert("فشل الإرسال"));
+            clear();
+        }
+        function clear(){
+            firstName.value="";
+            lastName.value="";
+            phone.value="";
+            wilaya.value="";
+            baladiya.value="";
+            place.value="";
+
+        }
+    </script>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            text-align: center;
+            background: white;
+        }
+        #one{
+            height: 150px;
+            background-color: black;
+            font-size: 45px;
+            color: white;
+            width: 90%;
+            margin-left: 50px;
+            margin-right: 50px;
+
+        }
+        #tow{
+            height: 350;
+            width: 400;
+        }
+        #three{
+            height: 150px;
+            background-color: black;
+            font-size: 55px;
+            color: white;
+            width: 90%;
+            margin-left: 50px;
+            margin-right: 50px;
+ 
+        }
+        #for{
+            height: 100px;
+            background: blue;
+            font-size: 45px;
+            color: white;
+            width: 40%;
+            margin-left: 300px;
+            margin-right: 150px;
+            border-radius: 45px;
+
+        }
+        input{
+            height: 75px;
+            width: 550px;
+            font-size: 45px;
+            border-radius:1rem ;
+            text-align: center;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+        a{
+            text-decoration: none;
+            font-size: 75px;
+            color: white;
+        }
+         
+      button{
+       height: 180px;
+       width: 265px;
+       cursor: pointer;
+       color: #fff;
+       font-size: 30px;
+       border-radius: 1rem;
+       border: none;
+       position: relative;
+       transition: 0.1s;
+       background:#100720;
+       }
+       button::after{
+       content: '';
+       width: 100%;
+       height: 100%;
+       background-image: radial-gradient(circle farthest-corner at 10% 20%,rgba(255,94,247,1) 17.8%,rgba(2,245,255,1)100.2%);
+       filter: blur(15px);
+       z-index: -1;
+       position: absolute;
+       left: 0;
+       top: 0;
+       }
+       button:active{
+       transform:scale(0.9) rotate(3deg) ;
+       background: radial-gradient(circle farthest-corner at 10% 20%,rgba(255,94,247,1) 17.8%,rgba(2,245,255,1)100.2%);
+       transition: 0.5s;
+       }
+       #five{
+            height: 70px;
+            background: white;
+            font-size: 55px;
+            color: black;
+            width: 40%;
+            margin-left: 300px;
+            margin-right: 150px;
+       }
+       #six{
+        height: 120px;
+       }
+    </style>
+
+</body>
+</html>
